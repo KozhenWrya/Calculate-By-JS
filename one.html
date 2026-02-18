@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900">
+
+    <div>
+        <input type="text" id="display" class="flex bg-gray-400 p-2 font-bold text-xl text-white rounded-xl h-10 my-2 mx-auto w-11/12 focus:outline-none" readonly >
+        <div class="grid grid-cols-4 gap-2">
+            <button onclick="appendToDisplay('+')" class="bg-yellow-500 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">+</button>
+            <button onclick="appendToDisplay('1')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">1</button>
+            <button onclick="appendToDisplay('2')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">2</button>
+            <button onclick="appendToDisplay('3')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">3</button>
+            <button onclick="appendToDisplay('-')" class="bg-yellow-500 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">-</button>
+            <button onclick="appendToDisplay('4')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">4</button>
+            <button onclick="appendToDisplay('5')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">5</button>
+            <button onclick="appendToDisplay('6')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">6</button>
+            <button onclick="appendToDisplay('*')" class="bg-yellow-500 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">*</button>
+            <button onclick="appendToDisplay('7')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">7</button>
+            <button onclick="appendToDisplay('8')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">8</button>
+            <button onclick="appendToDisplay('9')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">9</button>
+            <button onclick="appendToDisplay('/')" class="bg-yellow-500 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">/</button>
+            <button onclick="ClearDispay()"        class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">C</button>
+            <button onclick="appendToDisplay('0')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">0</button>
+            <button onclick="appendToDisplay('.')" class="bg-gray-800 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">.</button>
+            <button onclick="Calculate()"          class="bg-yellow-500 text-white  font-bold text-xl rounded-full w-8/12 h-10 justify-center pb-1 hover:bg-gray-500 active:bg-gray-400 cursor-pointer">=</button>
+        </div>
+    </div>
+        
+    <script>
+       const display=document.getElementById('display');
+       
+       function appendToDisplay(input){
+        display.value +=input;
+       }
+       function ClearDispay(){
+        display.value="";
+       }
+       function Calculate(){
+            try{
+                display.value=eval(display.value);
+            }catch(error){
+                display.value="Error";
+            }
+
+        }
+       
+       
+    </script>
+</body>
+</html>
